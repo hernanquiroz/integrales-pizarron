@@ -12,12 +12,8 @@ st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
     
-    /* Fondo espacial profundo */
     .stApp {
-        background: 
-            radial-gradient(ellipse at top, #0a0e27 0%, transparent 50%),
-            radial-gradient(ellipse at bottom, #1a0a2e 0%, transparent 50%),
-            linear-gradient(180deg, #000000 0%, #0a0e27 50%, #000000 100%);
+        background: radial-gradient(ellipse at top, #0a0e27 0%, transparent 50%), radial-gradient(ellipse at bottom, #1a0a2e 0%, transparent 50%), linear-gradient(180deg, #000000 0%, #0a0e27 50%, #000000 100%);
         background-attachment: fixed;
         position: relative;
     }
@@ -26,16 +22,8 @@ st.markdown("""
         content: '';
         position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
-        background-image: 
-            radial-gradient(2px 2px at 20% 30%, white, transparent),
-            radial-gradient(2px 2px at 60% 70%, white, transparent),
-            radial-gradient(1px 1px at 50% 50%, white, transparent),
-            radial-gradient(1px 1px at 80% 10%, white, transparent),
-            radial-gradient(2px 2px at 90% 60%, white, transparent),
-            radial-gradient(1px 1px at 33% 80%, white, transparent),
-            radial-gradient(1px 1px at 15% 90%, white, transparent);
+        background-image: radial-gradient(2px 2px at 20% 30%, white, transparent), radial-gradient(2px 2px at 60% 70%, white, transparent), radial-gradient(1px 1px at 50% 50%, white, transparent), radial-gradient(1px 1px at 80% 10%, white, transparent), radial-gradient(2px 2px at 90% 60%, white, transparent), radial-gradient(1px 1px at 33% 80%, white, transparent), radial-gradient(1px 1px at 15% 90%, white, transparent);
         background-size: 200% 200%;
-        background-position: 0% 0%;
         animation: estrellas 120s linear infinite;
         opacity: 0.6;
         pointer-events: none;
@@ -47,19 +35,13 @@ st.markdown("""
         100% { background-position: 100% 100%; }
     }
     
-    /* Títulos tipo HUD */
     h1 {
         font-family: 'Orbitron', sans-serif !important;
         color: #00ffff !important;
-        text-shadow: 
-            0 0 10px #00ffff,
-            0 0 20px #00ffff,
-            0 0 30px #0088ff,
-            0 0 40px #0088ff !important;
+        text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #0088ff, 0 0 40px #0088ff !important;
         letter-spacing: 4px !important;
         font-weight: 900 !important;
         text-transform: uppercase !important;
-        position: relative;
         z-index: 2;
     }
     
@@ -73,30 +55,21 @@ st.markdown("""
         z-index: 2;
     }
     
-    /* Panel principal tipo HUD de nave */
     .hud-panel {
         position: relative;
-        background: 
-            linear-gradient(135deg, rgba(0, 255, 255, 0.05) 0%, rgba(138, 43, 226, 0.05) 100%),
-            rgba(5, 10, 30, 0.85);
+        background: linear-gradient(135deg, rgba(0, 255, 255, 0.05) 0%, rgba(138, 43, 226, 0.05) 100%), rgba(5, 10, 30, 0.85);
         backdrop-filter: blur(15px);
         -webkit-backdrop-filter: blur(15px);
         border: 2px solid rgba(0, 255, 255, 0.4);
         border-radius: 4px;
         padding: clamp(1.5rem, 4vw, 3rem);
         margin: 2rem 0;
-        box-shadow: 
-            0 0 30px rgba(0, 255, 255, 0.3),
-            0 0 60px rgba(138, 43, 226, 0.2),
-            inset 0 0 40px rgba(0, 255, 255, 0.05);
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.3), 0 0 60px rgba(138, 43, 226, 0.2), inset 0 0 40px rgba(0, 255, 255, 0.05);
         overflow: hidden;
         z-index: 2;
-        position: relative;
     }
     
-    /* Esquinas decorativas tipo HUD */
-    .hud-panel::before,
-    .hud-panel::after {
+    .hud-panel::before, .hud-panel::after {
         content: '';
         position: absolute;
         width: 30px;
@@ -104,32 +77,14 @@ st.markdown("""
         border: 3px solid #00ffff;
         box-shadow: 0 0 10px #00ffff;
     }
+    .hud-panel::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+    .hud-panel::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
     
-    .hud-panel::before {
-        top: -2px; left: -2px;
-        border-right: none;
-        border-bottom: none;
-    }
-    
-    .hud-panel::after {
-        bottom: -2px; right: -2px;
-        border-left: none;
-        border-top: none;
-    }
-    
-    /* Línea de escaneo láser */
     .hud-panel .scan-line {
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
+        top: 0; left: 0; right: 0;
         height: 2px;
-        background: linear-gradient(90deg, 
-            transparent, 
-            #00ffff, 
-            #ff00ff, 
-            #00ffff, 
-            transparent);
+        background: linear-gradient(90deg, transparent, #00ffff, #ff00ff, #00ffff, transparent);
         box-shadow: 0 0 15px #00ffff;
         animation: escaneo 4s ease-in-out infinite;
         z-index: 3;
@@ -143,26 +98,21 @@ st.markdown("""
         50% { top: 100%; }
     }
     
-    /* Grid de fondo tipo holograma */
     .hud-panel .grid-bg {
         position: absolute;
         top: 0; left: 0; right: 0; bottom: 0;
-        background-image: 
-            linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+        background-image: linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
         background-size: 30px 30px;
         pointer-events: none;
         z-index: 1;
     }
     
-    /* Contenido del pizarrón */
     .pizarra-content {
         position: relative;
         z-index: 2;
         font-family: 'Share Tech Mono', 'Courier New', monospace;
     }
     
-    /* Líneas de contenido */
     .chalk-line {
         color: #e0ffff;
         font-size: clamp(1rem, 2.5vw, 1.3rem);
@@ -190,7 +140,6 @@ st.markdown("""
         50% { opacity: 0.3; }
     }
     
-    /* Títulos tipo sistema */
     .chalk-title {
         font-family: 'Orbitron', sans-serif;
         color: #00ffff;
@@ -218,26 +167,17 @@ st.markdown("""
         to { transform: rotate(360deg); }
     }
     
-    /* Resultado final tipo holograma */
     .chalk-result {
         color: #00ff88 !important;
         font-size: clamp(1.2rem, 3vw, 1.6rem) !important;
         font-weight: 700;
-        text-shadow: 
-            0 0 10px #00ff88,
-            0 0 20px #00ff88,
-            0 0 30px #00cc66 !important;
-        background: linear-gradient(90deg, 
-            rgba(0, 255, 136, 0.1), 
-            rgba(0, 255, 255, 0.05), 
-            rgba(0, 255, 136, 0.1));
+        text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00cc66 !important;
+        background: linear-gradient(90deg, rgba(0, 255, 136, 0.1), rgba(0, 255, 255, 0.05), rgba(0, 255, 136, 0.1));
         padding: 1rem;
         border-radius: 4px;
         border: 1px solid rgba(0, 255, 136, 0.5);
         border-left: 4px solid #00ff88;
-        box-shadow: 
-            0 0 20px rgba(0, 255, 136, 0.3),
-            inset 0 0 20px rgba(0, 255, 136, 0.05);
+        box-shadow: 0 0 20px rgba(0, 255, 136, 0.3), inset 0 0 20px rgba(0, 255, 136, 0.05);
         animation: resultadoGlow 2s ease-in-out infinite;
     }
     
@@ -246,7 +186,6 @@ st.markdown("""
         50% { box-shadow: 0 0 30px rgba(0, 255, 136, 0.5), inset 0 0 30px rgba(0, 255, 136, 0.1); }
     }
     
-    /* Cursor láser */
     .cursor {
         display: inline-block;
         width: 10px;
@@ -256,23 +195,13 @@ st.markdown("""
         vertical-align: middle;
         animation: cursorLaser 0.8s infinite;
         box-shadow: 0 0 15px #00ffff, 0 0 25px #ff00ff;
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     }
     
     @keyframes cursorLaser {
-        0%, 100% { 
-            opacity: 1; 
-            box-shadow: 0 0 15px #00ffff, 0 0 25px #ff00ff;
-            transform: scaleY(1);
-        }
-        50% { 
-            opacity: 0.5; 
-            box-shadow: 0 0 25px #00ffff, 0 0 40px #ff00ff;
-            transform: scaleY(1.1);
-        }
+        0%, 100% { opacity: 1; box-shadow: 0 0 15px #00ffff, 0 0 25px #ff00ff; transform: scaleY(1); }
+        50% { opacity: 0.5; box-shadow: 0 0 25px #00ffff, 0 0 40px #ff00ff; transform: scaleY(1.1); }
     }
     
-    /* Indicador de estado del sistema */
     .status-bar {
         display: flex;
         justify-content: space-between;
@@ -305,7 +234,6 @@ st.markdown("""
         50% { opacity: 0.3; }
     }
     
-    /* Botones futuristas */
     .stButton>button {
         font-family: 'Orbitron', sans-serif !important;
         background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1)) !important;
@@ -326,18 +254,13 @@ st.markdown("""
     .stButton>button::before {
         content: '';
         position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
         background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
         transition: left 0.5s;
     }
     
-    .stButton>button:hover::before {
-        left: 100%;
-    }
-    
+    .stButton>button:hover::before { left: 100%; }
     .stButton>button:hover {
         background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2)) !important;
         border-color: #ff00ff !important;
@@ -347,7 +270,6 @@ st.markdown("""
         transform: translateY(-2px) !important;
     }
     
-    /* Inputs futuristas */
     .stTextInput>div>div>input {
         font-family: 'Share Tech Mono', monospace !important;
         background: rgba(0, 20, 40, 0.8) !important;
@@ -366,7 +288,6 @@ st.markdown("""
         background: rgba(0, 20, 40, 0.95) !important;
     }
     
-    /* Selectbox */
     .stSelectbox>div>div {
         font-family: 'Share Tech Mono', monospace !important;
         background: rgba(0, 20, 40, 0.8) !important;
@@ -375,12 +296,10 @@ st.markdown("""
         color: #00ffff !important;
     }
     
-    /* Slider */
     .stSlider>div>div>div>div {
         background: linear-gradient(90deg, #00ffff, #ff00ff) !important;
     }
     
-    /* Texto informativo */
     .info-text {
         font-family: 'Share Tech Mono', monospace;
         color: #88ccff;
@@ -401,7 +320,6 @@ st.markdown("""
         font-family: 'Share Tech Mono', monospace;
     }
     
-    /* Footer */
     .footer-espacial {
         text-align: center;
         color: #00ffff;
@@ -415,45 +333,19 @@ st.markdown("""
         margin-top: 3rem;
     }
     
-    /* Responsive */
     @media (max-width: 768px) {
-        .hud-panel {
-            padding: 1.5rem;
-        }
-        
-        .status-bar {
-            flex-direction: column;
-            gap: 0.5rem;
-            text-align: center;
-        }
+        .hud-panel { padding: 1.5rem; }
+        .status-bar { flex-direction: column; gap: 0.5rem; text-align: center; }
     }
-    
     @media (min-width: 1920px) {
-        .hud-panel {
-            padding: 4rem;
-        }
-        
-        .chalk-line {
-            font-size: 1.5rem;
-        }
-        
-        .chalk-title {
-            font-size: 1.6rem;
-        }
+        .hud-panel { padding: 4rem; }
+        .chalk-line { font-size: 1.5rem; }
+        .chalk-title { font-size: 1.6rem; }
     }
-    
     @media (min-width: 2560px) {
-        .hud-panel {
-            padding: 5rem;
-        }
-        
-        .chalk-line {
-            font-size: 1.8rem;
-        }
-        
-        .chalk-title {
-            font-size: 2rem;
-        }
+        .hud-panel { padding: 5rem; }
+        .chalk-line { font-size: 1.8rem; }
+        .chalk-title { font-size: 2rem; }
     }
 </style>
 """, unsafe_allow_html=True)
@@ -503,7 +395,8 @@ def generar_pasos(expr_str):
         resultado = None
 
     pasos = []
-    pasos.append(("🎯 MISIÓN", f"\\(\\int {sp.latex(expr)} \\, dx\\)", False))
+    # ¡CORRECCIÓN CLAVE! Usamos rf"..." (raw f-string) para que Python 3.14 no confunda las barras invertidas \
+    pasos.append(("🎯 MISIÓN", rf"\(\int {sp.latex(expr)} \, dx\)", False))
     pasos.append(("🔬 ANÁLISIS", metodo, False))
 
     if "SUSTITUCIÓN CUÁNTICA" in metodo:
@@ -519,10 +412,10 @@ def generar_pasos(expr_str):
     else:
         pasos.append(("🧠 PROCESAMIENTO", "Aplicando reglas fundamentales de integración directa.", False))
 
-    pasos.append(("📊 TRANSFORMACIÓN", f"\\(\\int {sp.latex(expr)} \\, dx \\longrightarrow \\text{sistema simplificado}\\)", False))
+    pasos.append(("📊 TRANSFORMACIÓN", rf"\(\int {sp.latex(expr)} \, dx \longrightarrow \text{{sistema simplificado}}\)", False))
 
     if resultado is not None and resultado != sp.Integral(expr, x):
-        pasos.append(("✅ MISIÓN CUMPLIDA", f"\\({sp.latex(resultado)} + C\\)", True))
+        pasos.append(("✅ MISIÓN CUMPLIDA", rf"\({sp.latex(resultado)} + C\)", True))
     else:
         pasos.append(("⚠️ SIN SOLUCIÓN ANALÍTICA", "La integral requiere métodos numéricos o no tiene forma cerrada.", True))
 
@@ -540,7 +433,7 @@ def render_pizarra(pasos, velocidad_ms):
         <div class="status-bar">
             <div><span class="status-indicator"></span>SISTEMA ACTIVO</div>
             <div>VELOCIDAD: {velocidad_ms}ms</div>
-            <div>PASOS: {{len(pasos)}}</div>
+            <div>PASOS: {len(pasos)}</div>
             <div>ESTADO: PROCESANDO</div>
         </div>
         
@@ -731,6 +624,6 @@ if st.button("🚀 INICIAR SECUENCIA DE INTEGRACIÓN", type="primary"):
 
 # Footer
 st.markdown(
-    '<div class="footer-espacial">🛸 QUANTUM INTEGRAL NAVIGATOR · v4.0 · 2026 · CONECTANDO EL CÁLCULO CON EL FUTURO 🌌</div>',
+    '<div class="footer-espacial">🛸 QUANTUM INTEGRAL NAVIGATOR · v4.1 · 2026 · CONECTANDO EL CÁLCULO CON EL FUTURO 🌌</div>',
     unsafe_allow_html=True
 )
